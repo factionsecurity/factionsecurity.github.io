@@ -5,7 +5,7 @@ date: 2023-12-18
 # Integrate Faction into OIDC Solutions
 Faction seamlessly integrates with your existing enterprise authentication solutions, ensuring a smooth and secure user experience. Leveraging widely adopted solutions such as LDAP and OIDC, Faction effortlessly integrates into any enterprise environment. Our platform is designed to adapt to your authentication infrastructure, providing a hassle-free implementation process and enhancing the overall efficiency of your organization’s security framework. With Faction, you can trust in a unified and streamlined authentication experience tailored to your enterprise needs.
 
-This article will walk through the steps needed to integrate [Faction](https://www.factionsecurity.com/) into [Google Auth](https://console.developers.google.com/), [Auth0](https://auth0.com/), or [Ping Identity](https://www.pingidentity.com/en.html).
+This article will walk through the steps needed to integrate [Faction](https://www.factionsecurity.com/) into [Google Auth](https://console.developers.google.com/), [Auth0](https://auth0.com/), [Ping Identity](https://www.pingidentity.com/en.html), or [Microsoft Entra ID](https://entra.microsoft.com/).
 
 ## Google OIDC Setup
 1. Log into your company’s [Google API Console](https://console.developers.google.com/).
@@ -62,15 +62,36 @@ Your setup should look like the following:
     ![](/files/Pasted%20image%2020241030211944.png)
 17. Click Save.
 
+## Microsoft Entra ID Setup
+You need a role that can register enterprise applications, at least **Cloud Application Administrator**.
+
+1. Log into the [Microsoft Entra admin center](https://entra.microsoft.com/#home).
+2. Go to **Applications** -> **Enterprise applications** -> **All applications**. Microsoft's guide to [adding an enterprise application](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/add-application-portal) covers this step in detail.
+3. Create your own application (non-gallery).
+    ![](https://github.com/user-attachments/assets/c5951b6a-53e1-4a43-b6c2-07ee0c0a375d)
+4. Go to **App registrations** and select the application you just created.
+    ![](https://github.com/user-attachments/assets/8f429f76-5fc1-4d6d-a214-410f89d57696)
+5. Generate a client secret for the application.
+    ![](https://github.com/user-attachments/assets/231d2be5-6e06-4503-bdaf-253853af4f65)
+6. Take note of the following. These will be used later in the __Configure Faction__ section.
+    - The **Application (client) ID**.
+    - The client secret you just created.
+    - The OIDC discovery URL for your tenant, commonly `https://login.microsoftonline.com/TENANT_ID/v2.0/.well-known/openid-configuration`, with your tenant ID in place of `TENANT_ID`.
+7. Go to **Authentication** and add a platform. Select **Web** and enter the domain of your Faction Instance with **/oauth/callback?client_name=OidcClient** appended to the path as the redirect URI. Example: `https://furry-hyena-1111.factionsecurity.com/oauth/callback?client_name=OidcClient`
+    ![](https://github.com/user-attachments/assets/06b47005-e8b6-4aa3-9003-bf1d66ff8679)
+    ![](https://github.com/user-attachments/assets/74adc92f-d571-44af-82f1-d0a5a93992e2)
+8. In the enterprise application, assign the users or groups who should be able to sign in to Faction.
+
 ## Configure Faction
 1. Log into **Faction** as an admin user.
 2. Navigate to **Admin** -> **Users**.
-3. In the **OAuth2.0 Configuration**, enter the __Client Id__ you noted earlier from either Auth0, Google, or Ping.
+3. In the **OAuth2.0 Configuration**, enter the __Client Id__ you noted earlier from Auth0, Google, Ping, or Entra ID.
 4. Enter the **Client Secret** you noted earlier.
 5. Enter the **Discovery URL** as follows:
 	1. **Google:** _https://accounts.google.com/.well-known/openid-configuration_  
 	2. **Auth0:** Enter the **OpenID Configuration** URL you noted in step 11 above.
 	3. **Ping**: Enter the __OIDC Discovery Endpoint__ from step 13 above.
+	4. **Entra ID**: Enter the OIDC discovery URL from step 6 above.
 6. Click **Save**.
 ![](files/Pasted%20image%2020231218082632.png)
 
