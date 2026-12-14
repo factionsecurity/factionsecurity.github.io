@@ -46,6 +46,18 @@ GitHub Copilot is set up differently from the other providers. There is no API k
 
 **GitHub Copilot** does not appear in the **Provider** list until the client ID is saved. The provider has no **Enabled Models** or **Default Model** either, because each user chooses a model on their own profile from the ones their Copilot plan allows.
 
+**Step 1:** the **GitHub** card shows **Configured** once the client ID is saved.
+
+![The GitHub card on the AI Configuration page with a client ID saved](../files/copilot-github-card.png)
+
+**Step 2:** add **GitHub Copilot** as a provider and leave **Provider enabled** ticked.
+
+![The Add AI Provider dialog with GitHub Copilot chosen as the provider](../files/copilot-provider-dialog.png)
+
+**Step 3:** each user connects their own account from **My Profile**.
+
+![The GitHub card on the profile page with the Connect GitHub button](../files/copilot-connect-github.png)
+
 See [GitHub Copilot](../integrations/github-copilot.md) for the full walkthrough, the App permissions, source repository access and troubleshooting.
 
 ## Prompts

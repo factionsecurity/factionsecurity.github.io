@@ -63,7 +63,7 @@ Go to **Admin → Content & Reporting → AI Configuration** and find the **GitH
 
 The card then shows **Configured**.
 
-![](../files/copilot-github-card.png)
+![The GitHub card on the AI Configuration page with a client ID saved](../files/copilot-github-card.png)
 
 !!! warning "Changing the client ID disconnects everyone"
     A tester's connection belongs to the App that issued it. Saving a different client ID, or clearing the saved one, removes every tester's connection, and each of them has to connect again. Faction asks you to confirm and tells you how many users are connected.
@@ -80,30 +80,43 @@ Saving the client ID makes Copilot available, but no prompt uses it until you ad
 
 There is no API key to enter and no model to choose. The provider uses the GitHub account of whoever runs the prompt, and the model that person picked on their profile.
 
-![](../files/copilot-provider-dialog.png)
+![The Add AI Provider dialog with GitHub Copilot chosen as the provider](../files/copilot-provider-dialog.png)
 
 Then choose what runs on it:
 
 - **Everything by default.** Click **Make default** on the provider's row. **Ask AI**, title suggestions and every prompt set to **Default provider** then use Copilot.
+
+    ![The AI Providers list with a Make default button on the Copilot row](../files/copilot-make-default.png)
+
+    The row then shows a **Default** badge:
+
+    ![The Copilot provider marked as the default](../files/copilot-provider-list.png)
+
 - **Only some prompts.** Edit a prompt and choose the Copilot provider under **Provider**. Its **Model** field then reads "Chosen by each tester".
+
+    ![The Edit Prompt dialog with Copilot as the provider](../files/copilot-prompt-provider.png)
 
 See [AI Configuration](../templating/ai-configuration.md#prompts) for the other prompt settings.
 
 **Test Connection** on a Copilot provider checks your own linked account by listing the models available to you. It doesn't spend any Copilot requests. Save the provider and connect your own GitHub account (step 4) before you use it.
-
-![](../files/copilot-provider-list.png)
 
 ## 4. Connect your GitHub account
 
 Every user who runs AI prompts on Copilot does this once, administrators included. An administrator can't do it for them. You need a Copilot seat on the GitHub account you connect.
 
 1. Open the user menu, choose **My Profile**, find the **GitHub** card and click **Connect GitHub**. The first time you run a Copilot prompt without a connection, the same steps appear in the editor.
+
+    ![The GitHub card on the profile page with the Connect GitHub button](../files/copilot-connect-github.png)
+
 2. Faction shows a short code and a link to `github.com/login/device`. Open the link, enter the code and approve.
+
+    ![The GitHub card showing a one-time code and the link to enter it at](../files/copilot-connect-code.png)
+
 3. The card switches to connected by itself. Choose a **Model**: **Auto**, or one of the models GitHub lists for your account. Copilot prompts don't run until you have chosen one.
 
-**Disconnect** deletes the tokens Faction stored and your model choice. Faction never sees your GitHub password.
+    ![The GitHub card connected, with a model chosen](../files/copilot-profile-card.png)
 
-![](../files/copilot-profile-card.png)
+**Disconnect** deletes the tokens Faction stored and your model choice. Faction never sees your GitHub password.
 
 | What you see | What it means | What to do |
 |---|---|---|
