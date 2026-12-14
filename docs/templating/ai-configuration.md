@@ -1,5 +1,5 @@
 ---
-keywords: "AI pentest reporting, OpenAI, Anthropic, Azure OpenAI, OpenRouter, custom AI prompts, PII masking, Presidio"
+keywords: "AI pentest reporting, OpenAI, Anthropic, Azure OpenAI, OpenRouter, GitHub Copilot, custom AI prompts, PII masking, Presidio"
 description: "Configure AI in OWASP Faction: connect OpenAI, Anthropic, Azure OpenAI, OpenRouter or any OpenAI-compatible provider, write custom prompts, enable web search for references, and mask PII before it leaves your server."
 ---
 
@@ -9,7 +9,7 @@ description: "Configure AI in OWASP Faction: connect OpenAI, Anthropic, Azure Op
 <iframe src="https://www.youtube-nocookie.com/embed/d4nGdZvRSFE" title="Faction 2 AI prompts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-Everything the AI features do is configured on one page: **Admin → Content & Reporting → AI Configuration**. It has four parts, top to bottom: the model providers Faction can call, the prompts that appear in editors, the web search backend, and data privacy.
+Everything the AI features do is configured on one page: **Admin → Content & Reporting → AI Configuration**. It has four parts, top to bottom: the model providers Faction can call, the prompts that appear in editors, the web search backend, and data privacy. The enterprise edition adds cards for [GitHub Copilot](#github-copilot-enterprise) and the [MCP Server](../integrations/mcp-server.md).
 
 ## AI providers
 
@@ -30,6 +30,35 @@ A provider is an account with a model vendor. Click **Add Provider**, or the pen
 | **Provider enabled** | Untick to keep the configuration but stop prompts using it |
 
 Once a provider is saved and enabled the AI buttons appear on editor toolbars.
+
+### GitHub Copilot (Enterprise)
+
+!!! note "Enterprise feature"
+    GitHub Copilot is available only in the commercial edition of Faction. OWASP Faction, the open source edition, has no **GitHub** card and no **GitHub Copilot** provider.
+
+GitHub Copilot is set up differently from the other providers. There is no API key: each user signs in with their own GitHub account, and their prompts run on their own Copilot seat. All three steps are required, in this order:
+
+| Step | Who | Where | What to do |
+|---|---|---|---|
+| 1. Create a GitHub App | GitHub organization owner, then a Faction administrator | GitHub, then **AI Configuration** | [Register a GitHub App](../integrations/github-copilot.md#1-register-a-github-app) with **Enable Device Flow** ticked, then paste its client ID into the **GitHub** card and click **Save GitHub** |
+| 2. Enable Copilot as a provider | Faction administrator | **AI Configuration** | [Add a provider](../integrations/github-copilot.md#3-add-a-github-copilot-provider) of type **GitHub Copilot** with **Provider enabled** ticked, then make it the default or pick it on individual prompts |
+| 3. Connect a GitHub account | Every user who runs AI prompts | **My Profile** | [Click **Connect GitHub**](../integrations/github-copilot.md#4-connect-your-github-account) on the **GitHub** card, approve the code on GitHub, and choose a **Model** |
+
+**GitHub Copilot** does not appear in the **Provider** list until the client ID is saved. The provider has no **Enabled Models** or **Default Model** either, because each user chooses a model on their own profile from the ones their Copilot plan allows.
+
+**Step 1:** the **GitHub** card shows **Configured** once the client ID is saved.
+
+![The GitHub card on the AI Configuration page with a client ID saved](../files/copilot-github-card.png)
+
+**Step 2:** add **GitHub Copilot** as a provider and leave **Provider enabled** ticked.
+
+![The Add AI Provider dialog with GitHub Copilot chosen as the provider](../files/copilot-provider-dialog.png)
+
+**Step 3:** each user connects their own account from **My Profile**.
+
+![The GitHub card on the profile page with the Connect GitHub button](../files/copilot-connect-github.png)
+
+See [GitHub Copilot](../integrations/github-copilot.md) for the full walkthrough, the App permissions, source repository access and troubleshooting.
 
 ## Prompts
 
