@@ -67,15 +67,13 @@ Because every finding carries its application, its asset, its severity, its owne
 
 ## Install it
 
-Docker is the only requirement. One command checks prerequisites, pulls the images and writes a `.env` with generated secrets:
+Docker is the only requirement. One command checks prerequisites, pulls the images, writes a `.env` with generated secrets and starts Faction:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/factionsecurity/OWASP-Faction-2/main/install.sh | bash
-cd owasp-faction-2
-docker compose up -d
 ```
 
-Then open `http://localhost:8080`, sign in as `admin` / `admin123`, and change that password before anyone else can reach the install. [Running OWASP Faction](getting-started/install.md) covers the installer's options, installing by hand, upgrading and what the open source edition includes.
+When the first start finishes, it prints random passwords for the `admin` and `pentest` accounts, once. Open `http://localhost:8080` and sign in as `admin` with the printed password. [Running OWASP Faction](getting-started/install.md) covers the installer's options, installing by hand, resetting a forgotten password, upgrading and what the open source edition includes.
 
 ## About this site
 
